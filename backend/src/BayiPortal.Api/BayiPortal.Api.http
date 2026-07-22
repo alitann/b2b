@@ -1,0 +1,6 @@
+@BayiPortal.Api_HostAddress = http://localhost:5291
+
+GET {{BayiPortal.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

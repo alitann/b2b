@@ -1,0 +1,45 @@
+import 'package:equatable/equatable.dart';
+
+import '../../domain/portal_user.dart';
+
+sealed class AuthState extends Equatable {
+  const AuthState();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class AuthInitial extends AuthState {
+  const AuthInitial();
+}
+
+class AuthLoading extends AuthState {
+  const AuthLoading();
+}
+
+class AuthMfaRequired extends AuthState {
+  const AuthMfaRequired(this.userId);
+
+  final String userId;
+
+  @override
+  List<Object?> get props => [userId];
+}
+
+class AuthAuthenticated extends AuthState {
+  const AuthAuthenticated(this.user);
+
+  final PortalUser user;
+
+  @override
+  List<Object?> get props => [user];
+}
+
+class AuthFailure extends AuthState {
+  const AuthFailure(this.message);
+
+  final String message;
+
+  @override
+  List<Object?> get props => [message];
+}

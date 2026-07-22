@@ -1,0 +1,8 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Портал дилера",
+  "loginTitle": "Вход",
+  "loginUsername": "Имя пользователя",
+  "loginPassword": "Пароль",
+  "loginSubmit": "Войти"
+}

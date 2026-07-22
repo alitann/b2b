@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/products"
+  },
+  "response": {
+    "status": 200,
+    "jsonBody": [
+      {
+        "materialCode": "MA.BAR.6244.01",
+        "description": "GREAT VALUE PEANUT 50G24A6KT RSPOSG RA",
+        "netWeightKg": 0.05,
+        "priceEur": 0.42,
+        "palletFactor": 2024
+      },
+      {
+        "materialCode": "MA.BAR.6245.01",
+        "description": "GREAT VALUE CARAML 52.2G24A6KT RSPOSGRA",
+        "netWeightKg": 0.052,
+        "priceEur": 0.44,
+        "palletFactor": 2024
+      }
+    ],
+    "headers": { "Content-Type": "application/json" }
+  }
+}

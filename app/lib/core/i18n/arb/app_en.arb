@@ -1,0 +1,8 @@
+{
+  "@@locale": "en",
+  "appTitle": "Dealer Portal",
+  "loginTitle": "Sign In",
+  "loginUsername": "Username",
+  "loginPassword": "Password",
+  "loginSubmit": "Sign In"
+}

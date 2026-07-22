@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPath": "/orders"
+  },
+  "response": {
+    "status": 202,
+    "jsonBody": {
+      "sapOrderNumber": "4500001234",
+      "status": "Accepted"
+    },
+    "headers": { "Content-Type": "application/json" }
+  }
+}

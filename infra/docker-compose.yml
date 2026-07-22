@@ -1,0 +1,92 @@
+name: bayi-portal
+
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:-BayiPortal!2026}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  seq:
+    image: datalust/seq:latest
+    environment:
+      ACCEPT_EULA: "Y"
+      SEQ_FIRSTRUN_NOAUTHENTICATION: "true"
+    ports:
+      - "5341:5341"
+      - "8081:80"
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER:-bayiportal}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:-bayiportal-secret}"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    ports:
+      - "8025:8025" # web UI
+      - "1025:1025" # smtp (dev fake IEmailSender bu portu kullanabilir)
+
+  sap-mock:
+    image: wiremock/wiremock:3.9.1
+    command: ["--global-response-templating", "--port", "8080"]
+    volumes:
+      - ./mocks/sap:/home/wiremock
+    ports:
+      - "8091:8080"
+
+  sac-mock:
+    image: wiremock/wiremock:3.9.1
+    command: ["--global-response-templating", "--port", "8080"]
+    volumes:
+      - ./mocks/sac:/home/wiremock
+    ports:
+      - "8092:8080"
+
+  api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__Default: "Server=mssql;Database=BayiPortal;User Id=sa;Password=${MSSQL_SA_PASSWORD:-BayiPortal!2026};TrustServerCertificate=True"
+      Redis__ConnectionString: "redis:6379"
+      Sap__BaseUrl: "http://sap-mock:8080"
+      Sac__BaseUrl: "http://sac-mock:8080"
+    ports:
+      - "5080:8080"
+    depends_on:
+      mssql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      sap-mock:
+        condition: service_started
+      sac-mock:
+        condition: service_started
+
+volumes:
+  mssql-data:
+  minio-data:

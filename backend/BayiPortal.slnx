@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BayiPortal.Api/BayiPortal.Api.csproj" />
+    <Project Path="src/BayiPortal.Application/BayiPortal.Application.csproj" />
+    <Project Path="src/BayiPortal.Domain/BayiPortal.Domain.csproj" />
+    <Project Path="src/BayiPortal.Infrastructure/BayiPortal.Infrastructure.csproj" />
+    <Project Path="src/BayiPortal.Integration.Sap/BayiPortal.Integration.Sap.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BayiPortal.Api.IntegrationTests/BayiPortal.Api.IntegrationTests.csproj" />
+    <Project Path="tests/BayiPortal.Application.Tests/BayiPortal.Application.Tests.csproj" />
+    <Project Path="tests/BayiPortal.Domain.Tests/BayiPortal.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

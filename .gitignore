@@ -1,0 +1,24 @@
+# .NET
+backend/**/bin/
+backend/**/obj/
+*.user
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Infra secrets
+infra/.env
+
+# Claude Code local runtime state
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# Logs
+*.log

@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPath": "/vehicle-capacity"
+  },
+  "response": {
+    "status": 200,
+    "jsonBody": {
+      "vehicleType": "Tir",
+      "loadType": "Dry",
+      "palletType": "80x120",
+      "capacityPercentage": 62.5,
+      "requiredVehicleCount": 1
+    },
+    "headers": { "Content-Type": "application/json" }
+  }
+}

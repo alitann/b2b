@@ -1,0 +1,8 @@
+{
+  "@@locale": "es",
+  "appTitle": "Portal de Distribuidores",
+  "loginTitle": "Iniciar Sesión",
+  "loginUsername": "Usuario",
+  "loginPassword": "Contraseña",
+  "loginSubmit": "Entrar"
+}

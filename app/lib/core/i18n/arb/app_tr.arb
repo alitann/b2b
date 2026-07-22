@@ -1,0 +1,8 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Bayi Portal",
+  "loginTitle": "Giriş Yap",
+  "loginUsername": "Kullanıcı Adı",
+  "loginPassword": "Şifre",
+  "loginSubmit": "Giriş"
+}
